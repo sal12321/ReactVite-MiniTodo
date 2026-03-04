@@ -69,7 +69,7 @@ react-todo-app/
 ### 1️⃣ Clone the repository
 
 ```bash
-git clone https://github.com/your-username/react-todo-app.git
+git clone https://github.com/sal12321/react-todo-app.git
 ```
 
 ### 2️⃣ Navigate to the project folder
