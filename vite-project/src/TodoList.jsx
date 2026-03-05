@@ -4,17 +4,17 @@ export default function TodoList() {
 
 
 
-    let [todos, setTodos] = useState([{ task: "sample task", id: uuidv4(), isDone : false }]);
+    let [todos, setTodos] = useState([{ task: "sample task", id: uuidv4(), isDone: false }]);
     let [newTodo, setNewTodo] = useState([""]);
 
     let newTask = () => {
 
 
         if (newTodo.length != 0) {
-            
-            setTodos((prevTodos) =>{
 
-                return [...prevTodos, {task:  newTodo, id : uuidv4(), isDone : false}] ;
+            setTodos((prevTodos) => {
+
+                return [...prevTodos, { task: newTodo, id: uuidv4(), isDone: false }];
 
             });
             console.log(newTodo);
@@ -34,59 +34,59 @@ export default function TodoList() {
     }
 
 
-    let deleteTodo = (id)=>{
+    let deleteTodo = (id) => {
         console.log("Task to be deleted");
 
-      setTodos( 
-        todos.filter((todo) => id!=todo.id
+        setTodos(
+            todos.filter((todo) => id != todo.id
+            )
+
         )
-        
-    )
 
-        
-}
 
-    let updateTodo = (id)=>{
+    }
+
+    let updateTodo = (id) => {
         console.log("Task to be updated");
 
-      todos.forEach(todo => {
-        if(id == todo.id){
-        todo.task = todo.task.toUpperCase();
-        setTodos([...todos]);
-        return;
-        }
+        todos.forEach(todo => {
+            if (id == todo.id) {
+                todo.task = todo.task.toUpperCase();
+                setTodos([...todos]);
+                return;
+            }
 
-        return;
-      });
+            return;
+        });
     }
 
 
-    let markAsDone = (id)=>{
-        
+    let markAsDone = (id) => {
 
-      todos.forEach(todo => {
-        if(id == todo.id){
 
-            todo.isDone = true;
-        
-        setTodos([...todos]);
-        return;
-        }
+        todos.forEach(todo => {
+            if (id == todo.id) {
 
-        return;
-      });
+                todo.isDone = true;
 
-   
-        
-    
+                setTodos([...todos]);
+                return;
+            }
 
-        
-}
+            return;
+        });
 
-let deleteAll = ()=>{
-    // console.log("delete all");
-    setTodos([]);
-}
+
+
+
+
+
+    }
+
+    let deleteAll = () => {
+        // console.log("delete all");
+        setTodos([]);
+    }
 
 
 
@@ -112,29 +112,29 @@ let deleteAll = ()=>{
                         return (
                             <>
 
-                            <li key = {todo.id}>
-                               <span style={{textDecoration: (todo.isDone) ? "line-through" : "none"}}> {todo.task} </span> 
-                               &nbsp; &nbsp;
-                               {/* <span> {todo.id} </span>
+                                <li key={todo.id}>
+                                    <span style={{ textDecoration: (todo.isDone) ? "line-through" : "none" }}> {todo.task} </span>
+                                    &nbsp; &nbsp;
+                                    {/* <span> {todo.id} </span>
                                &nbsp; &nbsp;  */}
-                               
-                               <button 
-                               onClick={()=>deleteTodo(todo.id)}
-                               >Detele</button>
-                               &nbsp; &nbsp;
-                               <button 
-                               onClick={()=>updateTodo(todo.id)}
-                               >Update</button>
-                               &nbsp; &nbsp;
-                               <button 
-                               onClick={()=>markAsDone(todo.id)}
-                               >markAsDone</button>
-                            </li>
-                            &nbsp; &nbsp;
-                            <br /> 
-                            &nbsp; &nbsp;
-                            
-                            
+
+                                    <button
+                                        onClick={() => deleteTodo(todo.id)}
+                                    >Detele</button>
+                                    &nbsp; &nbsp;
+                                    <button
+                                        onClick={() => updateTodo(todo.id)}
+                                    >Update</button>
+                                    &nbsp; &nbsp;
+                                    <button
+                                        onClick={() => markAsDone(todo.id)}
+                                    >markAsDone</button>
+                                </li>
+                                &nbsp; &nbsp;
+                                <br />
+                                &nbsp; &nbsp;
+
+
 
                             </>
 
